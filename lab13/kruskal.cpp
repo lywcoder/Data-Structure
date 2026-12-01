@@ -36,6 +36,7 @@ void mergeSort(int left, int right) {
             tempEdges[k++] = edges[j++];
         }
     }
+    
     while (i <= mid) {
         tempEdges[k++] = edges[i++];
     }

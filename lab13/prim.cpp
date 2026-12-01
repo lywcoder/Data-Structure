@@ -61,10 +61,12 @@ HeapNode pop() {
     int cur = 1;
     while (cur * 2 <= heapSize) {
         int child = cur * 2; // 左孩子
+        
         // 若右孩子存在且权值更小，则指向右孩子
         if (child + 1 <= heapSize && heap[child + 1].w < heap[child].w) {
             child++;
         }
+        
         if (heap[child].w < heap[cur].w) {
             HeapNode temp = heap[cur];
             heap[cur] = heap[child];
@@ -74,6 +76,7 @@ HeapNode pop() {
             break;
         }
     }
+    
     return topNode;
 }
 
@@ -129,16 +132,16 @@ int main() {
     cin.tie(nullptr);
 
     int n, e;
-    if (cin >> n >> e) {
-        for (int k = 0; k < e; k++) {
-            int u, v, w;
-            cin >> u >> v >> w;
-            // 无向图需要双向建边
-            addEdge(u, v, w);
-            addEdge(v, u, w);
-        }
-        cout << prim(n) << "\n";
+    cin >> n >> e;
+    
+    for (int k = 0; k < e; k++) {
+        int u, v, w;
+        cin >> u >> v >> w;
+        // 无向图需要双向建边
+        addEdge(u, v, w);
+        addEdge(v, u, w);
     }
-
+        
+    cout << prim(n) << "\n";
     return 0;
 }
