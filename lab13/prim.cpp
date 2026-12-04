@@ -90,7 +90,7 @@ long long prim(int n) {
         minDist[i] = INF;
     }
 
-    long long totalWeight = 0; // 边权总和可能超过 int 范围，使用 long long
+    long long totalWeight = 0; // 边权总和
     int selectedCount = 0;     // 已加入生成树的顶点数
 
     // 从 1 号顶点开始扩展
@@ -127,7 +127,6 @@ long long prim(int n) {
 }
 
 int main() {
-    // 关闭同步流，加速大规模数据的 cin 读取
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 

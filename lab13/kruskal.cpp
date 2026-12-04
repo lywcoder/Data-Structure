@@ -31,17 +31,25 @@ void mergeSort(int left, int right) {
 
     while (i <= mid && j <= right) {
         if (edges[i].w <= edges[j].w) {
-            tempEdges[k++] = edges[i++];
+            tempEdges[k] = edges[i];
+            k++;
+            i++;
         } else {
-            tempEdges[k++] = edges[j++];
+            tempEdges[k] = edges[j];
+            k++;
+            j++;
         }
     }
     
     while (i <= mid) {
-        tempEdges[k++] = edges[i++];
+        tempEdges[k] = edges[i];
+        k++;
+        i++;
     }
     while (j <= right) {
-        tempEdges[k++] = edges[j++];
+        tempEdges[k] = edges[j];
+        k++;
+        j++;
     }
 
     for (int p = left; p <= right; p++) {
